@@ -1,0 +1,200 @@
+@import url('https://fonts.googleapis.com/css2?family=IBM+Plex+Sans:wght@300;400;500;600&family=IBM+Plex+Mono:wght@400&display=swap');
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+/* ═══════════════════════════════════════════════════════════
+   BASE
+═══════════════════════════════════════════════════════════ */
+@layer base {
+  html, body { height: 100%; }
+  body {
+    @apply bg-[#f4f4f4] text-[#161616] font-sans text-sm leading-relaxed;
+    display: flex;
+    flex-direction: column;
+  }
+  h1 { @apply text-2xl font-semibold tracking-tight; }
+  h2 { @apply text-xl font-semibold; }
+  h3 { @apply text-base font-medium; }
+}
+
+/* ═══════════════════════════════════════════════════════════
+   COMPONENTS
+═══════════════════════════════════════════════════════════ */
+@layer components {
+
+  /* ── Topbar ───────────────────────────────────────────── */
+  .topbar {
+    @apply flex items-center px-4 py-2.5 bg-[#161616] text-white
+           border-b border-white/10 z-30 shrink-0;
+    height: 48px;
+  }
+
+  /* ── Sidebar ──────────────────────────────────────────── */
+  .sidebar {
+    @apply flex flex-col bg-[#1c1c1c] text-white shrink-0 z-20;
+    width: 220px;
+    min-height: 0;          /* flex child — allow shrink */
+    overflow: hidden;
+  }
+
+  .sidebar-link {
+    @apply flex items-center gap-3 px-4 py-2.5 mx-2 rounded
+           text-[13px] text-gray-300 font-medium
+           transition-colors duration-150 cursor-pointer;
+  }
+  .sidebar-link:hover {
+    background-color: rgba(255, 255, 255, 0.08);
+    @apply text-white;
+  }
+
+  .sidebar-link-active {
+    background-color: rgba(15, 98, 254, 0.2);
+    @apply text-[#78a9ff] font-semibold;
+  }
+
+  .sidebar-icon {
+    @apply w-5 text-center text-base shrink-0 opacity-70;
+  }
+
+  /* ── Cards / surfaces ─────────────────────────────────── */
+  .card {
+    @apply bg-white border border-[#e0e0e0] rounded p-4;
+  }
+
+  /* ── Badges ───────────────────────────────────────────── */
+  .badge {
+    @apply inline-block px-2 py-0.5 rounded text-xs font-medium;
+  }
+
+  /* ── Buttons ──────────────────────────────────────────── */
+  .btn-primary {
+    @apply bg-[#0f62fe] text-white px-4 py-2 rounded text-sm font-medium
+           hover:bg-[#0353e9] transition-colors disabled:opacity-50 cursor-pointer;
+  }
+  .btn-ghost {
+    @apply border border-[#e0e0e0] text-[#161616] px-4 py-2 rounded text-sm
+           hover:bg-[#f4f4f4] transition-colors cursor-pointer;
+  }
+
+  /* ── Form inputs ──────────────────────────────────────── */
+  .input {
+    @apply border border-[#e0e0e0] rounded px-3 py-2 text-sm w-full bg-white
+           focus:outline-none focus:border-[#0f62fe] focus:ring-1 focus:ring-[#0f62fe];
+  }
+
+  /* ── Table ────────────────────────────────────────────── */
+  .table-row {
+    @apply border-b border-[#e0e0e0] hover:bg-[#f4f4f4] transition-colors;
+  }
+
+  /* ── Risk badges ──────────────────────────────────────── */
+  .risk-low  { @apply badge bg-green-100  text-green-800; }
+  .risk-mid  { @apply badge bg-yellow-100 text-yellow-800; }
+  .risk-high { @apply badge bg-red-100    text-red-800; }
+
+  /* ═══════════════════════════════════════════════════════
+     AI CHAT BOX
+  ═══════════════════════════════════════════════════════ */
+
+  /* Floating action button — bottom left, above sidebar */
+  .chat-fab {
+    @apply fixed z-50 flex items-center justify-center
+           bg-[#0f62fe] text-white rounded-full shadow-lg
+           hover:bg-[#0353e9] transition-all duration-200;
+    width: 52px;
+    height: 52px;
+    bottom: 24px;
+    left: 232px;         /* sidebar width (220) + 12px gap */
+  }
+
+  .chat-fab-badge {
+    @apply absolute -top-1 -right-1 bg-green-400 text-white
+           text-[9px] font-bold rounded-full px-1 leading-tight;
+  }
+
+  /* Chat panel */
+  .chat-panel {
+    @apply fixed z-50 flex flex-col bg-[#1c1c1c] text-white
+           rounded-xl shadow-2xl border border-white/10 overflow-hidden;
+    bottom: 88px;
+    left: 232px;         /* align with FAB */
+    width: 360px;
+    max-height: 480px;
+  }
+
+  /* Chat header */
+  .chat-header {
+    @apply flex items-center gap-2 px-4 py-3
+           border-b border-white/10 bg-[#161616] shrink-0;
+  }
+
+  /* Message list */
+  .chat-messages {
+    @apply flex-1 overflow-y-auto px-4 py-3 space-y-3;
+    scrollbar-width: thin;
+    scrollbar-color: #333 transparent;
+  }
+
+  .chat-bubble-wrap {
+    @apply flex items-end gap-2;
+  }
+
+  .chat-avatar {
+    @apply w-7 h-7 rounded-full bg-[#0f62fe] flex items-center justify-center
+           text-white text-xs font-bold shrink-0;
+  }
+
+  .chat-bubble {
+    @apply px-3 py-2 rounded-xl text-sm leading-relaxed max-w-[80%] whitespace-pre-wrap;
+  }
+
+  .chat-bubble-ai {
+    @apply bg-[#2a2a2a] text-gray-100;
+  }
+
+  .chat-bubble-user {
+    @apply bg-[#0f62fe] text-white ml-auto;
+  }
+
+  /* Typing dots */
+  .chat-typing {
+    @apply flex gap-1 items-center h-5;
+  }
+  .chat-typing span {
+    @apply w-1.5 h-1.5 rounded-full bg-gray-400 animate-bounce;
+  }
+  .chat-typing span:nth-child(2) { animation-delay: 0.15s; }
+  .chat-typing span:nth-child(3) { animation-delay: 0.30s; }
+
+  /* Suggestion chips */
+  .chat-suggestions {
+    @apply px-4 pb-2 flex flex-wrap gap-1.5 shrink-0;
+  }
+
+  .chat-suggestion-chip {
+    @apply text-xs text-gray-300 px-2.5 py-1 rounded-full cursor-pointer transition-colors;
+    background-color: rgba(255, 255, 255, 0.1);
+  }
+  .chat-suggestion-chip:hover {
+    background-color: rgba(255, 255, 255, 0.2);
+  }
+
+  /* Input row */
+  .chat-input-row {
+    @apply flex gap-2 px-4 py-3 border-t border-white/10 bg-[#161616] shrink-0;
+  }
+
+  .chat-input {
+    @apply flex-1 bg-[#2a2a2a] text-white text-sm rounded-lg px-3 py-2
+           border border-white/10 focus:outline-none focus:border-[#0f62fe]
+           placeholder-gray-500;
+  }
+
+  .chat-send-btn {
+    @apply w-9 h-9 rounded-lg bg-[#0f62fe] text-white flex items-center justify-center
+           hover:bg-[#0353e9] disabled:opacity-40 transition-colors cursor-pointer
+           text-sm shrink-0;
+  }
+}
+
